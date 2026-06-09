@@ -1,0 +1,72 @@
+<!-- pages/result/result.wxml - 结果页面 -->
+<view class="result-container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="decoration-circle circle-1"></view>
+    <view class="decoration-circle circle-2"></view>
+    <view class="decoration-circle circle-3"></view>
+  </view>
+
+  <!-- 结果卡片 -->
+  <view class="result-card card animate-fadeIn">
+    <!-- 结果图标 -->
+    <view class="result-icon-wrapper {{success ? 'success' : 'fail'}}">
+      <text class="result-icon">{{success ? '🎉' : '💪'}}</text>
+    </view>
+
+    <!-- 结果标题 -->
+    <view class="result-title">
+      <text class="title-text">{{success ? '太棒了！' : '继续加油！'}}</text>
+    </view>
+
+    <!-- 结果描述 -->
+    <view class="result-desc">
+      <text>{{success ? '你成功完成了本轮挑战' : '别灰心，再试一次吧'}}</text>
+    </view>
+
+    <!-- 五角星展示 -->
+    <view class="stars-section">
+      <view class="stars-label">
+        <text>本轮获得</text>
+      </view>
+      <view class="stars-display">
+        <view class="star-item" wx:for="{{starsArray}}" wx:key="index">
+          <text class="star-icon {{item ? 'active' : ''}}">⭐</text>
+        </view>
+      </view>
+      <view class="stars-count">
+        <text class="count-number">{{earnedStars}}</text>
+        <text class="count-label">颗五角星</text>
+      </view>
+    </view>
+
+    <!-- 总五角星 -->
+    <view class="total-section">
+      <view class="total-item">
+        <text class="total-icon">🏆</text>
+        <view class="total-info">
+          <text class="total-label">累计</text>
+          <text class="total-value">{{totalStars}}</text>
+          <text class="total-label">颗五角星</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn btn-primary btn-large" bindtap="playAgain">
+      <text class="btn-icon">🔄</text>
+      <text>再玩一次</text>
+    </button>
+    <button class="btn btn-outline btn-large" bindtap="backToHome">
+      <text class="btn-icon">🏠</text>
+      <text>返回首页</text>
+    </button>
+  </view>
+
+  <!-- 鼓励语 -->
+  <view class="encourage-section">
+    <text class="encourage-text">{{encourageText}}</text>
+  </view>
+</view>

@@ -1,0 +1,126 @@
+<!-- pages/index/index.wxml - 首页（等级选择） -->
+<view class="page-container">
+  <!-- 顶部装饰背景 -->
+  <view class="header-bg">
+    <view class="header-content">
+      <image class="logo-image" src="/assets/images/logo.png" mode="aspectFill"></image>
+      <view class="title-section">
+        <text class="main-title">数学小达人</text>
+        <text class="sub-title">让数学变得有趣！</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 五角星统计卡片 -->
+  <view class="stats-card card">
+    <view class="stats-icon">⭐</view>
+    <view class="stats-info">
+      <text class="stats-label">我的五角星</text>
+      <text class="stats-value">{{totalStars}}</text>
+    </view>
+    <view class="stats-decoration">
+      <text class="decoration-star">✨</text>
+    </view>
+  </view>
+
+  <!-- 等级选择区域 -->
+  <view class="section-title">
+    <text class="section-icon">🎮</text>
+    <text class="section-text">选择难度</text>
+  </view>
+
+  <view class="levels-container">
+    <!-- 简单等级 -->
+    <view 
+      class="level-card card {{!levels.easy.unlocked ? 'locked' : ''}}"
+      style="border-left: 8rpx solid {{levels.easy.color}};"
+      bindtap="selectLevel"
+      data-level="easy"
+    >
+      <view class="level-header">
+        <view class="level-icon-wrapper" style="background: {{levels.easy.color}}20;">
+          <text class="level-icon">{{levels.easy.icon}}</text>
+        </view>
+        <view class="level-info">
+          <text class="level-name">{{levels.easy.name}}</text>
+          <text class="level-desc">{{levels.easy.description}}</text>
+        </view>
+        <view class="level-status">
+          <text class="status-icon" wx:if="{{levels.easy.unlocked}}">▶</text>
+          <text class="lock-icon" wx:else>🔒</text>
+        </view>
+      </view>
+      <view class="level-requirement" wx:if="{{!levels.easy.unlocked}}">
+        <text>需要 {{levels.easy.requiredStars}} 颗五角星解锁</text>
+      </view>
+    </view>
+
+    <!-- 中等等级 -->
+    <view 
+      class="level-card card {{!levels.medium.unlocked ? 'locked' : ''}}"
+      style="border-left: 8rpx solid {{levels.medium.color}};"
+      bindtap="selectLevel"
+      data-level="medium"
+    >
+      <view class="level-header">
+        <view class="level-icon-wrapper" style="background: {{levels.medium.color}}20;">
+          <text class="level-icon">{{levels.medium.icon}}</text>
+        </view>
+        <view class="level-info">
+          <text class="level-name">{{levels.medium.name}}</text>
+          <text class="level-desc">{{levels.medium.description}}</text>
+        </view>
+        <view class="level-status">
+          <text class="status-icon" wx:if="{{levels.medium.unlocked}}">▶</text>
+          <text class="lock-icon" wx:else>🔒</text>
+        </view>
+      </view>
+      <view class="level-requirement" wx:if="{{!levels.medium.unlocked}}">
+        <text>需要 {{levels.medium.requiredStars}} 颗五角星解锁</text>
+      </view>
+      <view class="level-progress" wx:if="{{!levels.medium.unlocked}}">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{levels.medium.progress}}%;"></view>
+        </view>
+        <text class="progress-text">{{totalStars}}/{{levels.medium.requiredStars}}</text>
+      </view>
+    </view>
+
+    <!-- 困难等级 -->
+    <view 
+      class="level-card card {{!levels.hard.unlocked ? 'locked' : ''}}"
+      style="border-left: 8rpx solid {{levels.hard.color}};"
+      bindtap="selectLevel"
+      data-level="hard"
+    >
+      <view class="level-header">
+        <view class="level-icon-wrapper" style="background: {{levels.hard.color}}20;">
+          <text class="level-icon">{{levels.hard.icon}}</text>
+        </view>
+        <view class="level-info">
+          <text class="level-name">{{levels.hard.name}}</text>
+          <text class="level-desc">{{levels.hard.description}}</text>
+        </view>
+        <view class="level-status">
+          <text class="status-icon" wx:if="{{levels.hard.unlocked}}">▶</text>
+          <text class="lock-icon" wx:else>🔒</text>
+        </view>
+      </view>
+      <view class="level-requirement" wx:if="{{!levels.hard.unlocked}}">
+        <text>需要 {{levels.hard.requiredStars}} 颗五角星解锁</text>
+      </view>
+      <view class="level-progress" wx:if="{{!levels.hard.unlocked}}">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{levels.hard.progress}}%;"></view>
+        </view>
+        <text class="progress-text">{{totalStars}}/{{levels.hard.requiredStars}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tips">
+    <text class="tips-icon">💡</text>
+    <text class="tips-text">答对题目可以获得五角星哦！</text>
+  </view>
+</view>

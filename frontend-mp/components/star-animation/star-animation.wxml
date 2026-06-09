@@ -1,0 +1,25 @@
+<!-- components/star-animation/star-animation.wxml - 五角星动画组件 -->
+<view class="star-animation-container" wx:if="{{show}}">
+  <!-- 背景遮罩 -->
+  <view class="animation-overlay"></view>
+  
+  <!-- 主五角星 -->
+  <view class="main-star {{animating ? 'animate' : ''}}">
+    <text class="star-emoji">⭐</text>
+  </view>
+  
+  <!-- 装饰粒子 -->
+  <view class="particles">
+    <view class="particle particle-1">✨</view>
+    <view class="particle particle-2">✨</view>
+    <view class="particle particle-3">✨</view>
+    <view class="particle particle-4">✨</view>
+    <view class="particle particle-5">✨</view>
+    <view class="particle particle-6">✨</view>
+  </view>
+  
+  <!-- 文字提示 -->
+  <view class="star-text {{animating ? 'show' : ''}}">
+    <text>+1 ⭐</text>
+  </view>
+</view>

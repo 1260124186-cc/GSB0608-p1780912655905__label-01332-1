@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "答题挑战",
+  "usingComponents": {
+    "star-animation": "/components/star-animation/star-animation",
+    "number-pad": "/components/number-pad/number-pad"
+  },
+  "disableScroll": true
+}
