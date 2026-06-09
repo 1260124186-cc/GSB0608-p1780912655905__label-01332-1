@@ -1,0 +1,71 @@
+<view class="result-container">
+  <view class="result-header" style="background: linear-gradient(135deg, {{typeColor}} 0%, {{typeColor}}CC 100%);">
+    <view class="result-badge">
+      <text class="badge-icon">{{typeIcon}}</text>
+      <text class="badge-text">{{typeName}}</text>
+    </view>
+  </view>
+
+  <view class="result-card card">
+    <view class="encourage-section">
+      <text class="encourage-icon">{{encourageIcon}}</text>
+      <text class="encourage-text">{{encourageText}}</text>
+    </view>
+
+    <view class="score-display">
+      <view class="accuracy-circle">
+        <text class="accuracy-value">{{accuracy}}%</text>
+        <text class="accuracy-label">正确率</text>
+      </view>
+    </view>
+
+    <view class="score-details">
+      <view class="detail-item">
+        <text class="detail-number text-success">{{correctCount}}</text>
+        <text class="detail-label">答对</text>
+      </view>
+      <view class="detail-divider"></view>
+      <view class="detail-item">
+        <text class="detail-number">{{totalCount}}</text>
+        <text class="detail-label">总题数</text>
+      </view>
+      <view class="detail-divider"></view>
+      <view class="detail-item">
+        <text class="detail-number text-primary">{{totalAccuracy}}%</text>
+        <text class="detail-label">累计正确率</text>
+      </view>
+    </view>
+
+    <view class="questions-stars">
+      <view class="stars-label">
+        <text>本轮答题情况</text>
+      </view>
+      <view class="stars-container">
+        <view 
+          wx:for="{{starsArray}}" 
+          wx:key="index"
+          class="star-item {{item ? 'correct' : 'wrong'}}"
+        >
+          <text>{{item ? '✓' : '✗'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="history-stats">
+      <text class="history-label">📊 累计练习：{{totalCorrect}}/{{totalQuestions}} 题</text>
+    </view>
+  </view>
+
+  <view class="button-group">
+    <button class="btn btn-outline" bindtap="backToConfig">
+      <text>选择类型</text>
+    </button>
+    <button class="btn btn-primary" bindtap="practiceAgain">
+      <text>再来一组</text>
+    </button>
+  </view>
+
+  <view class="home-link" bindtap="backToHome">
+    <text>🏠 返回首页</text>
+  </view>
+</view>

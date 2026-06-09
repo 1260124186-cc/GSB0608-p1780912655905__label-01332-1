@@ -2,7 +2,10 @@
   "pages": [
     "pages/index/index",
     "pages/game/game",
-    "pages/result/result"
+    "pages/result/result",
+    "pages/practice-config/practice-config",
+    "pages/practice/practice",
+    "pages/practice-result/practice-result"
   ],
   "window": {
     "backgroundTextStyle": "light",

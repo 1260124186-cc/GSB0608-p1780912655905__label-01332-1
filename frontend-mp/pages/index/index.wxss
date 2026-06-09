@@ -255,6 +255,96 @@
   text-align: right;
 }
 
+/* 专项练习入口 */
+.practice-entry {
+  margin: 0 24rpx 20rpx;
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0EDFF 100%);
+  border-left: 8rpx solid var(--primary-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.practice-entry:active {
+  transform: scale(0.98);
+}
+
+.practice-entry::before {
+  content: '';
+  position: absolute;
+  top: -30rpx;
+  right: -30rpx;
+  width: 120rpx;
+  height: 120rpx;
+  background: rgba(107, 92, 231, 0.08);
+  border-radius: 50%;
+}
+
+.practice-icon-wrapper {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.practice-icon {
+  font-size: 44rpx;
+}
+
+.practice-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.practice-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.practice-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-top: 6rpx;
+}
+
+.practice-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.practice-tags .tag {
+  font-size: 20rpx;
+  color: var(--primary-color);
+  background: rgba(107, 92, 231, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.practice-arrow {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 28rpx;
+  position: relative;
+  z-index: 1;
+}
+
 /* 底部提示 */
 .footer-tips {
   display: flex;
@@ -270,6 +360,7 @@
 }
 
 .tips-text {
-  font-size: 26rpx;
+  font-size: 24rpx;
   color: var(--text-secondary);
+  text-align: center;
 }

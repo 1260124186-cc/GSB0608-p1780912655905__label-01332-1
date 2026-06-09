@@ -1,0 +1,69 @@
+<view class="game-container">
+  <view class="status-bar card">
+    <view class="status-item">
+      <text class="status-icon">📝</text>
+      <text class="status-label">题目</text>
+      <text class="status-value">{{currentIndex + 1}}/{{totalQuestions}}</text>
+    </view>
+    <view class="status-divider"></view>
+    <view class="status-item">
+      <text class="status-icon">✅</text>
+      <text class="status-label">正确</text>
+      <text class="status-value success">{{correctCount}}</text>
+    </view>
+    <view class="status-divider"></view>
+    <view class="status-item">
+      <text class="status-icon">{{typeIcon}}</text>
+      <text class="status-label">{{typeName}}</text>
+    </view>
+  </view>
+
+  <view class="question-area card">
+    <view class="question-header">
+      <view class="level-badge" style="background: {{typeColor}};">
+        <text>{{typeIcon}} {{typeName}}</text>
+      </view>
+    </view>
+    <view class="question-content">
+      <text class="question-text">{{questionDisplay}}</text>
+    </view>
+    <view class="question-hint">
+      <view class="hint-text {{isCorrect ? 'correct' : 'wrong'}} {{showHint ? 'visible' : ''}}">
+        {{isCorrect ? '✓ 答对啦！' : '✗ 再想想哦~'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="answer-area card">
+    <view class="answer-label">
+      <text>你的答案</text>
+    </view>
+    <view class="answer-display">
+      <view class="answer-text {{userAnswer === '' ? 'placeholder' : ''}}">
+        {{userAnswer === '' ? '?' : userAnswer}}
+      </view>
+    </view>
+  </view>
+
+  <view class="keyboard-area">
+    <number-pad 
+      bind:input="onNumberInput"
+      bind:delete="onDelete"
+      bind:clear="onClear"
+      bind:submit="onSubmit"
+      disabled="{{isSubmitting || currentQuestionAnswered}}"
+    />
+  </view>
+
+  <view class="modal-overlay" wx:if="{{showExitModal}}" bindtap="hideExitModal">
+    <view class="modal-content card" catchtap="">
+      <view class="modal-icon">🚪</view>
+      <view class="modal-title">确定要退出吗？</view>
+      <view class="modal-desc">退出后本轮进度将不会保存哦</view>
+      <view class="modal-buttons">
+        <button class="btn btn-outline" bindtap="hideExitModal">继续练习</button>
+        <button class="btn btn-danger" bindtap="confirmExit">确定退出</button>
+      </view>
+    </view>
+  </view>
+</view>

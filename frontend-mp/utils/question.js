@@ -271,6 +271,65 @@ function generateQuestions(levelConfig, count) {
 }
 
 /**
+ * 根据专项练习类型生成题目
+ * @param {string} type 专项类型：addition/subtraction/multiplication/division/mixed
+ * @param {object} config 配置 { maxNumber, operators }
+ * @param {number} count 题目数量
+ * @returns {Array} 题目数组
+ */
+function generateQuestionsByType(type, config, count) {
+  const questions = [];
+  let operator;
+  let maxNumber;
+
+  switch (type) {
+    case 'addition':
+      operator = '+';
+      maxNumber = config.maxNumber || 10;
+      break;
+    case 'subtraction':
+      operator = '-';
+      maxNumber = config.maxNumber || 10;
+      break;
+    case 'multiplication':
+      operator = '×';
+      maxNumber = config.maxNumber || 9;
+      break;
+    case 'division':
+      operator = '÷';
+      maxNumber = config.maxNumber || 9;
+      break;
+    case 'mixed':
+      maxNumber = config.maxNumber || 20;
+      break;
+    default:
+      operator = '+';
+      maxNumber = 10;
+  }
+
+  for (let i = 0; i < count; i++) {
+    let question;
+    if (type === 'mixed') {
+      const operators = config.operators || ['+', '-', '×', '÷'];
+      if (Math.random() < 0.5) {
+        question = generateMixedQuestion(operators, maxNumber);
+      } else {
+        question = generateByOperator(randomChoice(operators), maxNumber);
+      }
+    } else {
+      question = generateByOperator(operator, maxNumber);
+    }
+    questions.push({
+      ...question,
+      attempts: 0,
+      isCorrect: false
+    });
+  }
+
+  return questions;
+}
+
+/**
  * 检查答案是否正确
  * @param {object} question 题目对象
  * @param {number} userAnswer 用户答案
@@ -291,5 +350,6 @@ module.exports = {
   generateMixedQuestion,
   generateQuestion,
   generateQuestions,
+  generateQuestionsByType,
   checkAnswer
 };

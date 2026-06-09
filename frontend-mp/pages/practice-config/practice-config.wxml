@@ -1,0 +1,85 @@
+<view class="page-container">
+  <view class="header-banner">
+    <text class="header-icon">📚</text>
+    <text class="header-title">专项练习</text>
+    <text class="header-desc">针对薄弱环节强化训练</text>
+  </view>
+
+  <view class="section-title">
+    <text class="section-icon">🎯</text>
+    <text class="section-text">选择专项类型</text>
+  </view>
+
+  <view class="type-grid">
+    <view
+      wx:for="{{practiceTypes}}"
+      wx:key="index"
+      wx:for-item="config"
+      wx:for-index="type"
+      class="type-card card {{selectedType === type ? 'selected' : ''}}"
+      style="border-color: {{config.color}};"
+      bindtap="selectType"
+      data-type="{{type}}"
+    >
+      <view class="type-icon" style="background: {{config.color}}20;">
+        <text>{{config.icon}}</text>
+      </view>
+      <view class="type-info">
+        <text class="type-name" style="color: {{config.color}};">{{config.name}}</text>
+        <text class="type-desc">{{config.description}}</text>
+        <view class="accuracy-badge" wx:if="{{stats[type] && stats[type].total > 0}}">
+          <text class="accuracy-text">正确率 {{stats[type].accuracy}}%</text>
+        </view>
+      </view>
+      <view class="check-mark" wx:if="{{selectedType === type}}">
+        <text>✓</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="section-icon">🔢</text>
+    <text class="section-text">数字范围</text>
+  </view>
+
+  <view class="options-row">
+    <view
+      wx:for="{{practiceTypes[selectedType].rangeOptions}}"
+      wx:key="value"
+      class="option-item {{selectedRange === item.value ? 'active' : ''}}"
+      bindtap="selectRange"
+      data-value="{{item.value}}"
+    >
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="section-icon">📝</text>
+    <text class="section-text">题量选择</text>
+  </view>
+
+  <view class="options-row">
+    <view
+      wx:for="{{[5,10,20]}}"
+      wx:key="*this"
+      class="option-item {{selectedCount === item ? 'active' : ''}}"
+      bindtap="selectCount"
+      data-value="{{item}}"
+    >
+      <text>{{item}}题</text>
+    </view>
+  </view>
+
+  <view class="start-btn-wrapper">
+    <button class="btn btn-primary start-btn" bindtap="startPractice">
+      <text class="btn-icon">🚀</text>
+      <text>开始练习</text>
+    </button>
+  </view>
+
+  <view class="tips-note">
+    <text class="tips-icon">💡</text>
+    <text class="tips-text">专项练习不计入等级解锁，但会单独统计正确率</text>
+  </view>
+</view>
