@@ -280,6 +280,47 @@ function checkAnswer(question, userAnswer) {
   return question.answer === userAnswer;
 }
 
+/**
+ * 专项练习类型与运算符映射
+ */
+const PRACTICE_TYPE_OPERATOR = {
+  addition: '+',
+  subtraction: '-',
+  multiplication: '×',
+  division: '÷'
+};
+
+/**
+ * 根据专项练习类型生成一组题目
+ * @param {string} type 专项类型：addition/subtraction/multiplication/division/mixed
+ * @param {object} config 配置：{ maxNumber, operators? }
+ * @param {number} count 题目数量
+ * @returns {Array} 题目数组
+ */
+function generateQuestionsByType(type, config, count) {
+  const safeCount = Math.max(1, parseInt(count, 10) || 0);
+  const maxNumber = (config && config.maxNumber) || 20;
+  const questions = [];
+
+  for (let i = 0; i < safeCount; i++) {
+    let q;
+    if (type === 'mixed') {
+      const operators = (config && config.operators) || ['+', '-', '×', '÷'];
+      q = generateMixedQuestion(operators, maxNumber);
+    } else {
+      const operator = PRACTICE_TYPE_OPERATOR[type] || '+';
+      q = generateByOperator(operator, maxNumber);
+    }
+    questions.push({
+      ...q,
+      attempts: 0,
+      isCorrect: false
+    });
+  }
+
+  return questions;
+}
+
 module.exports = {
   randomInt,
   randomChoice,
@@ -291,5 +332,6 @@ module.exports = {
   generateMixedQuestion,
   generateQuestion,
   generateQuestions,
+  generateQuestionsByType,
   checkAnswer
 };

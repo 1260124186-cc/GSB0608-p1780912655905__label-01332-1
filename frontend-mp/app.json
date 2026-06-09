@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/practice/practice",
     "pages/game/game",
     "pages/result/result"
   ],
