@@ -19,17 +19,42 @@ const ENCOURAGE_TEXTS = {
   ]
 };
 
+const PRACTICE_TYPE_NAMES = {
+  addition: '加法专练',
+  subtraction: '减法专练',
+  multiplication: '乘法口诀',
+  division: '除法整除',
+  mixed: '混合运算'
+};
+
 Page({
   data: {
+    mode: 'level',
     success: false,
     earnedStars: 0,
     totalStars: 0,
     level: 'easy',
     starsArray: [],
-    encourageText: ''
+    encourageText: '',
+    // 专项练习相关
+    practiceType: '',
+    practiceTypeName: '',
+    rangeLabel: '',
+    correctCount: 0,
+    totalQuestions: 0,
+    accuracy: 0,
+    cumulativeAccuracy: 0
   },
 
   onLoad(options) {
+    if (options.mode === 'practice') {
+      this.initPracticeResult(options);
+    } else {
+      this.initLevelResult(options);
+    }
+  },
+
+  initLevelResult(options) {
     const success = options.success === 'true';
     const earnedStars = parseInt(options.stars, 10) || 0;
     const level = options.level || 'easy';
@@ -43,6 +68,7 @@ Page({
     const encourageText = texts[Math.floor(Math.random() * texts.length)];
 
     this.setData({
+      mode: 'level',
       success,
       earnedStars,
       totalStars,
@@ -51,7 +77,42 @@ Page({
       encourageText
     });
 
-    // 播放音效
+    setTimeout(() => {
+      if (success) {
+        audio.playVictory();
+      } else {
+        audio.playFail();
+      }
+    }, 100);
+  },
+
+  initPracticeResult(options) {
+    const practiceType = options.type || 'addition';
+    const correctCount = parseInt(options.correct, 10) || 0;
+    const totalQuestions = parseInt(options.total, 10) || 0;
+    const accuracy = parseInt(options.accuracy, 10) || 0;
+    const rangeLabel = options.rangeLabel ? decodeURIComponent(options.rangeLabel) : '';
+
+    // 表现评定：>=80% 视为成功
+    const success = accuracy >= 80;
+    const cumulativeAccuracy = storage.getPracticeAccuracy(practiceType);
+
+    const texts = success ? ENCOURAGE_TEXTS.success : ENCOURAGE_TEXTS.fail;
+    const encourageText = texts[Math.floor(Math.random() * texts.length)];
+
+    this.setData({
+      mode: 'practice',
+      success,
+      practiceType,
+      practiceTypeName: PRACTICE_TYPE_NAMES[practiceType] || '专项练习',
+      rangeLabel,
+      correctCount,
+      totalQuestions,
+      accuracy,
+      cumulativeAccuracy,
+      encourageText
+    });
+
     setTimeout(() => {
       if (success) {
         audio.playVictory();
@@ -62,6 +123,13 @@ Page({
   },
 
   playAgain() {
+    if (this.data.mode === 'practice') {
+      // 返回专项练习配置页（用户可重新选择）
+      wx.redirectTo({
+        url: '/pages/practice/practice'
+      });
+      return;
+    }
     wx.redirectTo({
       url: `/pages/game/game?level=${this.data.level}`
     });
@@ -74,6 +142,12 @@ Page({
   },
 
   onShareAppMessage() {
+    if (this.data.mode === 'practice') {
+      return {
+        title: `我在${this.data.practiceTypeName}的正确率达到了${this.data.accuracy}%！`,
+        path: '/pages/index/index'
+      };
+    }
     return {
       title: `我在数学小达人获得了${this.data.totalStars}颗五角星！`,
       path: '/pages/index/index'

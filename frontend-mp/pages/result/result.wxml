@@ -7,24 +7,20 @@
     <view class="decoration-circle circle-3"></view>
   </view>
 
-  <!-- 结果卡片 -->
-  <view class="result-card card animate-fadeIn">
-    <!-- 结果图标 -->
+  <!-- 关卡模式结果卡片 -->
+  <view class="result-card card animate-fadeIn" wx:if="{{mode !== 'practice'}}">
     <view class="result-icon-wrapper {{success ? 'success' : 'fail'}}">
       <text class="result-icon">{{success ? '🎉' : '💪'}}</text>
     </view>
 
-    <!-- 结果标题 -->
     <view class="result-title">
       <text class="title-text">{{success ? '太棒了！' : '继续加油！'}}</text>
     </view>
 
-    <!-- 结果描述 -->
     <view class="result-desc">
       <text>{{success ? '你成功完成了本轮挑战' : '别灰心，再试一次吧'}}</text>
     </view>
 
-    <!-- 五角星展示 -->
     <view class="stars-section">
       <view class="stars-label">
         <text>本轮获得</text>
@@ -40,7 +36,6 @@
       </view>
     </view>
 
-    <!-- 总五角星 -->
     <view class="total-section">
       <view class="total-item">
         <text class="total-icon">🏆</text>
@@ -53,11 +48,56 @@
     </view>
   </view>
 
+  <!-- 专项练习模式结果卡片 -->
+  <view class="result-card card animate-fadeIn" wx:if="{{mode === 'practice'}}">
+    <view class="result-icon-wrapper {{success ? 'success' : 'fail'}}">
+      <text class="result-icon">{{success ? '🎯' : '💪'}}</text>
+    </view>
+
+    <view class="result-title">
+      <text class="title-text">{{practiceTypeName}}</text>
+    </view>
+
+    <view class="result-desc">
+      <text wx:if="{{rangeLabel}}">{{rangeLabel}} · 共 {{totalQuestions}} 题</text>
+      <text wx:else>共 {{totalQuestions}} 题</text>
+    </view>
+
+    <!-- 正确率展示 -->
+    <view class="accuracy-section">
+      <view class="accuracy-circle">
+        <text class="accuracy-number">{{accuracy}}</text>
+        <text class="accuracy-percent">%</text>
+      </view>
+      <view class="accuracy-label">
+        <text>本轮正确率</text>
+      </view>
+      <view class="accuracy-detail">
+        <text>答对 {{correctCount}} / {{totalQuestions}} 题</text>
+      </view>
+    </view>
+
+    <!-- 累计正确率 -->
+    <view class="total-section">
+      <view class="total-item">
+        <text class="total-icon">📊</text>
+        <view class="total-info">
+          <text class="total-label">累计正确率</text>
+          <text class="total-value">{{cumulativeAccuracy}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="practice-note">
+      <text>专项练习不计入等级解锁</text>
+    </view>
+  </view>
+
   <!-- 操作按钮 -->
   <view class="action-buttons">
     <button class="btn btn-primary btn-large" bindtap="playAgain">
       <text class="btn-icon">🔄</text>
-      <text>再玩一次</text>
+      <text>{{mode === 'practice' ? '再练一轮' : '再玩一次'}}</text>
     </button>
     <button class="btn btn-outline btn-large" bindtap="backToHome">
       <text class="btn-icon">🏠</text>
