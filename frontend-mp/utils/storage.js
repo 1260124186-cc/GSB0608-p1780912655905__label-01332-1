@@ -2,7 +2,8 @@
 
 const STORAGE_KEYS = {
   TOTAL_STARS: 'totalStars',
-  GAME_PROGRESS: 'gameProgress'
+  GAME_PROGRESS: 'gameProgress',
+  PRACTICE_STATS: 'practiceStats'
 };
 
 /**
@@ -43,7 +44,7 @@ function isLevelUnlocked(level) {
   const app = getApp();
   const levelConfig = app.globalData.levels[level];
   if (!levelConfig) return false;
-  
+
   const totalStars = getTotalStars();
   return totalStars >= levelConfig.requiredStars;
 }
@@ -71,6 +72,62 @@ function getGameProgress() {
   return wx.getStorageSync(STORAGE_KEYS.GAME_PROGRESS) || null;
 }
 
+/**
+ * 获取专项练习统计数据
+ * @returns {object} 统计数据对象
+ */
+function getPracticeStats() {
+  const stats = wx.getStorageSync(STORAGE_KEYS.PRACTICE_STATS);
+  return typeof stats === 'object' && stats !== null ? stats : {};
+}
+
+/**
+ * 保存专项练习结果
+ * @param {string} type 练习类型
+ * @param {object} result 结果对象 { total, correct }
+ */
+function savePracticeResult(type, result) {
+  const stats = getPracticeStats();
+
+  if (!stats[type]) {
+    stats[type] = {
+      totalQuestions: 0,
+      correctQuestions: 0,
+      totalRounds: 0,
+      bestAccuracy: 0
+    };
+  }
+
+  const typeStats = stats[type];
+  typeStats.totalQuestions += result.total;
+  typeStats.correctQuestions += result.correct;
+  typeStats.totalRounds += 1;
+
+  const accuracy = result.correct / result.total;
+  if (accuracy > typeStats.bestAccuracy) {
+    typeStats.bestAccuracy = accuracy;
+  }
+
+  wx.setStorageSync(STORAGE_KEYS.PRACTICE_STATS, stats);
+}
+
+/**
+ * 获取指定类型的练习统计
+ * @param {string} type 练习类型
+ * @returns {object|null} 统计数据
+ */
+function getPracticeStatsByType(type) {
+  const stats = getPracticeStats();
+  return stats[type] || null;
+}
+
+/**
+ * 清除专项练习统计数据
+ */
+function clearPracticeStats() {
+  wx.removeStorageSync(STORAGE_KEYS.PRACTICE_STATS);
+}
+
 module.exports = {
   STORAGE_KEYS,
   getTotalStars,
@@ -79,5 +136,9 @@ module.exports = {
   isLevelUnlocked,
   clearGameProgress,
   saveGameProgress,
-  getGameProgress
+  getGameProgress,
+  getPracticeStats,
+  savePracticeResult,
+  getPracticeStatsByType,
+  clearPracticeStats
 };

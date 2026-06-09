@@ -7,8 +7,8 @@
     <view class="decoration-circle circle-3"></view>
   </view>
 
-  <!-- 结果卡片 -->
-  <view class="result-card card animate-fadeIn">
+  <!-- 等级模式结果卡片 -->
+  <view wx:if="{{mode === 'level'}}" class="result-card card animate-fadeIn">
     <!-- 结果图标 -->
     <view class="result-icon-wrapper {{success ? 'success' : 'fail'}}">
       <text class="result-icon">{{success ? '🎉' : '💪'}}</text>
@@ -53,11 +53,83 @@
     </view>
   </view>
 
+  <!-- 专项练习模式结果卡片 -->
+  <view wx:if="{{mode === 'practice'}}" class="result-card card animate-fadeIn">
+    <!-- 结果图标 -->
+    <view class="result-icon-wrapper success">
+      <text class="result-icon">📊</text>
+    </view>
+
+    <!-- 结果标题 -->
+    <view class="result-title">
+      <text class="title-text">{{practiceTypeName}}</text>
+    </view>
+
+    <!-- 结果描述 -->
+    <view class="result-desc">
+      <text>本轮练习完成！</text>
+    </view>
+
+    <!-- 正确率展示 -->
+    <view class="accuracy-section">
+      <view class="accuracy-circle">
+        <view class="accuracy-ring" style="background: conic-gradient(#6B5CE7 {{accuracy * 3.6}}deg, #E0E0E0 0deg);">
+          <view class="accuracy-inner">
+            <text class="accuracy-number">{{accuracy}}</text>
+            <text class="accuracy-percent">%</text>
+          </view>
+        </view>
+      </view>
+      <view class="accuracy-label">
+        <text>本轮正确率</text>
+      </view>
+    </view>
+
+    <!-- 答题统计 -->
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{correctCount}}</text>
+        <text class="stat-label">答对</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{totalQuestions}}</text>
+        <text class="stat-label">总题数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{totalQuestions - correctCount}}</text>
+        <text class="stat-label">答错</text>
+      </view>
+    </view>
+
+    <!-- 累计统计 -->
+    <view class="total-section" wx:if="{{stats}}">
+      <view class="total-practice-title">
+        <text>📈 累计统计</text>
+      </view>
+      <view class="practice-stats-row">
+        <view class="practice-stat-item">
+          <text class="practice-stat-value">{{stats.totalRounds}}</text>
+          <text class="practice-stat-label">练习轮次</text>
+        </view>
+        <view class="practice-stat-item">
+          <text class="practice-stat-value">{{stats.correctQuestions}}/{{stats.totalQuestions}}</text>
+          <text class="practice-stat-label">总答对题数</text>
+        </view>
+        <view class="practice-stat-item">
+          <text class="practice-stat-value">{{stats.bestAccuracy * 100}}%</text>
+          <text class="practice-stat-label">最佳正确率</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
   <!-- 操作按钮 -->
   <view class="action-buttons">
     <button class="btn btn-primary btn-large" bindtap="playAgain">
       <text class="btn-icon">🔄</text>
-      <text>再玩一次</text>
+      <text>{{mode === 'practice' ? '再练一次' : '再玩一次'}}</text>
     </button>
     <button class="btn btn-outline btn-large" bindtap="backToHome">
       <text class="btn-icon">🏠</text>

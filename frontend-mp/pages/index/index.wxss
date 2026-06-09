@@ -255,6 +255,68 @@
   text-align: right;
 }
 
+/* 专项练习入口 */
+.practice-entry {
+  margin: 0 24rpx 16rpx;
+  padding: 28rpx 24rpx;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #F5F3FF 0%, #FFFFFF 100%);
+  border-left: 8rpx solid #6B5CE7;
+}
+
+.practice-entry:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-medium);
+}
+
+.practice-icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  background: #6B5CE720;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.practice-icon {
+  font-size: 40rpx;
+}
+
+.practice-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.practice-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.practice-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-top: 6rpx;
+}
+
+.practice-arrow {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-icon {
+  font-size: 28rpx;
+  color: var(--primary-color);
+}
+
 /* 底部提示 */
 .footer-tips {
   display: flex;

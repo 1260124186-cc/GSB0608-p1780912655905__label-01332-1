@@ -118,6 +118,25 @@
     </view>
   </view>
 
+  <!-- 专项练习入口 -->
+  <view class="section-title">
+    <text class="section-icon">🎯</text>
+    <text class="section-text">专项练习</text>
+  </view>
+
+  <view class="practice-entry card" bindtap="goToPractice">
+    <view class="practice-icon-wrapper">
+      <text class="practice-icon">📚</text>
+    </view>
+    <view class="practice-info">
+      <text class="practice-title">专项练习</text>
+      <text class="practice-desc">加法/减法/乘法/除法/混合运算</text>
+    </view>
+    <view class="practice-arrow">
+      <text class="arrow-icon">▶</text>
+    </view>
+  </view>
+
   <!-- 底部提示 -->
   <view class="footer-tips">
     <text class="tips-icon">💡</text>
