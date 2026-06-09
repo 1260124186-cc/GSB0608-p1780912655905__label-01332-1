@@ -1,0 +1,88 @@
+<!-- pages/practice/practice.wxml - 专项练习配置页 -->
+<view class="page-container">
+  <!-- 顶部导航 -->
+  <view class="header-bg">
+    <view class="header-content">
+      <view class="back-btn" bindtap="backToHome">
+        <text class="back-icon">←</text>
+      </view>
+      <view class="title-section">
+        <text class="main-title">专项练习</text>
+        <text class="sub-title">针对薄弱环节重点练习</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择练习类型 -->
+  <view class="section-title">
+    <text class="section-icon">📚</text>
+    <text class="section-text">选择练习类型</text>
+  </view>
+
+  <view class="types-grid">
+    <view 
+      wx:for="{{practiceTypes}}" 
+      wx:key="index"
+      class="type-card card {{selectedType === index ? 'active' : ''}}"
+      style="border-color: {{item.color}};"
+      bindtap="selectType"
+      data-type="{{index}}"
+    >
+      <view class="type-icon-wrapper" style="background: {{item.color}}20;">
+        <text class="type-icon">{{item.icon}}</text>
+      </view>
+      <text class="type-name">{{item.name}}</text>
+      <view class="check-icon" wx:if="{{selectedType === index}}">✓</view>
+    </view>
+  </view>
+
+  <!-- 选择数字范围 -->
+  <view class="section-title">
+    <text class="section-icon">🔢</text>
+    <text class="section-text">数字范围</text>
+  </view>
+
+  <view class="options-container">
+    <view 
+      wx:for="{{currentRanges}}" 
+      wx:key="value"
+      class="option-card card {{selectedRange === item.value ? 'active' : ''}}"
+      bindtap="selectRange"
+      data-range="{{item.value}}"
+    >
+      <text class="option-text">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 选择题量 -->
+  <view class="section-title">
+    <text class="section-icon">📝</text>
+    <text class="section-text">每轮题量</text>
+  </view>
+
+  <view class="options-container">
+    <view 
+      wx:for="{{questionCounts}}" 
+      wx:key="value"
+      class="option-card card {{selectedCount === item.value ? 'active' : ''}}"
+      bindtap="selectCount"
+      data-count="{{item.value}}"
+    >
+      <text class="option-text">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 开始按钮 -->
+  <view class="start-section">
+    <button class="btn btn-primary btn-large start-btn" bindtap="startPractice">
+      <text class="btn-icon">🚀</text>
+      <text>开始练习</text>
+    </button>
+  </view>
+
+  <!-- 提示 -->
+  <view class="footer-tips">
+    <text class="tips-icon">💡</text>
+    <text class="tips-text">专项练习不计入等级解锁，但会统计正确率</text>
+  </view>
+</view>

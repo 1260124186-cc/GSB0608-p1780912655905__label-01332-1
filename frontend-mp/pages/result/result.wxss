@@ -237,6 +237,138 @@
   transform: scale(0.98);
 }
 
+/* 正确率展示 */
+.accuracy-section {
+  background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+  border-radius: var(--radius-medium);
+  padding: 32rpx 24rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #DDD6FE;
+}
+
+.accuracy-circle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.accuracy-ring {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.accuracy-inner {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2rpx;
+}
+
+.accuracy-number {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.accuracy-percent {
+  font-size: 24rpx;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.accuracy-label {
+  text-align: center;
+}
+
+.accuracy-label text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+/* 答题统计网格 */
+.stats-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 24rpx 0;
+  margin-bottom: 24rpx;
+  background: #FAFAFA;
+  border-radius: var(--radius-medium);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #E0E0E0;
+}
+
+/* 专项练习累计统计 */
+.total-practice-title {
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.total-practice-title text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.practice-stats-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 16rpx;
+}
+
+.practice-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 16rpx 8rpx;
+  background: #FAFAFA;
+  border-radius: var(--radius-small);
+}
+
+.practice-stat-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 6rpx;
+}
+
+.practice-stat-label {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+}
+
 /* 鼓励语 */
 .encourage-section {
   position: relative;
