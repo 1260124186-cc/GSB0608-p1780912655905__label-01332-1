@@ -123,4 +123,23 @@
     <text class="tips-icon">💡</text>
     <text class="tips-text">答对题目可以获得五角星哦！</text>
   </view>
+
+  <!-- 专项练习入口 -->
+  <view class="section-title">
+    <text class="section-icon">🎯</text>
+    <text class="section-text">专项练习</text>
+  </view>
+
+  <view class="practice-entry card" bindtap="goToPractice">
+    <view class="practice-entry-icon-wrapper">
+      <text class="practice-entry-icon">🎯</text>
+    </view>
+    <view class="practice-entry-info">
+      <text class="practice-entry-name">专项练习模式</text>
+      <text class="practice-entry-desc">加法 / 减法 / 乘法 / 除法 / 混合运算</text>
+    </view>
+    <view class="practice-entry-arrow">
+      <text class="arrow-icon">›</text>
+    </view>
+  </view>
 </view>

@@ -1,8 +1,9 @@
 // pages/result/result.js - 结果页面逻辑
-const storage = require('../../utils/storage');
-const audio = require('../../utils/audio');
+var storage = require('../../utils/storage');
+var audio = require('../../utils/audio');
+var questionUtil = require('../../utils/question');
 
-const ENCOURAGE_TEXTS = {
+var ENCOURAGE_TEXTS = {
   success: [
     '你真是个数学小天才！继续保持哦～',
     '太厉害了！数学对你来说小菜一碟！',
@@ -26,33 +27,59 @@ Page({
     totalStars: 0,
     level: 'easy',
     starsArray: [],
-    encourageText: ''
+    encourageText: '',
+    isPractice: false,
+    correctCount: 0,
+    totalQuestions: 0,
+    accuracy: 0,
+    practiceType: '',
+    practiceMaxNumber: 20,
+    practiceCount: 10,
+    practiceTypeName: '',
+    historyAccuracy: 0
   },
 
-  onLoad(options) {
-    const success = options.success === 'true';
-    const earnedStars = parseInt(options.stars, 10) || 0;
-    const level = options.level || 'easy';
-    const totalStars = storage.getTotalStars();
+  onLoad: function (options) {
+    var mode = options.mode || 'level';
 
-    const app = getApp();
-    const maxStars = app.globalData.questionsPerRound;
-    const starsArray = Array(maxStars).fill(false).map((_, i) => i < earnedStars);
+    if (mode === 'practice') {
+      this.initPracticeResult(options);
+    } else {
+      this.initLevelResult(options);
+    }
+  },
 
-    const texts = success ? ENCOURAGE_TEXTS.success : ENCOURAGE_TEXTS.fail;
-    const encourageText = texts[Math.floor(Math.random() * texts.length)];
+  initPracticeResult: function (options) {
+    var success = options.success === 'true';
+    var correct = parseInt(options.correct, 10) || 0;
+    var total = parseInt(options.total, 10) || 0;
+    var type = options.type || 'addition';
+    var maxNumber = parseInt(options.maxNumber, 10) || 20;
+    var count = parseInt(options.count, 10) || 10;
+
+    var typeConfig = questionUtil.PRACTICE_TYPE_CONFIG[type];
+    var practiceTypeName = typeConfig ? typeConfig.name : '专项练习';
+    var accuracy = total > 0 ? Math.round(correct / total * 100) : 0;
+    var historyAccuracy = storage.getPracticeAccuracy(type);
+
+    var texts = success ? ENCOURAGE_TEXTS.success : ENCOURAGE_TEXTS.fail;
+    var encourageText = texts[Math.floor(Math.random() * texts.length)];
 
     this.setData({
-      success,
-      earnedStars,
-      totalStars,
-      level,
-      starsArray,
-      encourageText
+      success: success,
+      isPractice: true,
+      correctCount: correct,
+      totalQuestions: total,
+      accuracy: accuracy,
+      practiceType: type,
+      practiceMaxNumber: maxNumber,
+      practiceCount: count,
+      practiceTypeName: practiceTypeName,
+      historyAccuracy: historyAccuracy,
+      encourageText: encourageText
     });
 
-    // 播放音效
-    setTimeout(() => {
+    setTimeout(function () {
       if (success) {
         audio.playVictory();
       } else {
@@ -61,21 +88,64 @@ Page({
     }, 100);
   },
 
-  playAgain() {
-    wx.redirectTo({
-      url: `/pages/game/game?level=${this.data.level}`
+  initLevelResult: function (options) {
+    var success = options.success === 'true';
+    var earnedStars = parseInt(options.stars, 10) || 0;
+    var level = options.level || 'easy';
+    var totalStars = storage.getTotalStars();
+
+    var app = getApp();
+    var maxStars = app.globalData.questionsPerRound;
+    var starsArray = Array(maxStars).fill(false).map(function (_, i) { return i < earnedStars; });
+
+    var texts = success ? ENCOURAGE_TEXTS.success : ENCOURAGE_TEXTS.fail;
+    var encourageText = texts[Math.floor(Math.random() * texts.length)];
+
+    this.setData({
+      success: success,
+      earnedStars: earnedStars,
+      totalStars: totalStars,
+      level: level,
+      starsArray: starsArray,
+      encourageText: encourageText
     });
+
+    setTimeout(function () {
+      if (success) {
+        audio.playVictory();
+      } else {
+        audio.playFail();
+      }
+    }, 100);
   },
 
-  backToHome() {
+  playAgain: function () {
+    if (this.data.isPractice) {
+      wx.redirectTo({
+        url: '/pages/game/game?mode=practice&type=' + this.data.practiceType + '&maxNumber=' + this.data.practiceMaxNumber + '&count=' + this.data.practiceCount
+      });
+    } else {
+      wx.redirectTo({
+        url: '/pages/game/game?level=' + this.data.level
+      });
+    }
+  },
+
+  backToHome: function () {
     wx.reLaunch({
       url: '/pages/index/index'
     });
   },
 
-  onShareAppMessage() {
+  onShareAppMessage: function () {
+    if (this.data.isPractice) {
+      return {
+        title: '我在数学小达人' + this.data.practiceTypeName + '正确率达到' + this.data.accuracy + '%！',
+        path: '/pages/index/index'
+      };
+    }
     return {
-      title: `我在数学小达人获得了${this.data.totalStars}颗五角星！`,
+      title: '我在数学小达人获得了' + this.data.totalStars + '颗五角星！',
       path: '/pages/index/index'
     };
   }

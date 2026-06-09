@@ -8,10 +8,15 @@
       <text class="status-value">{{currentIndex + 1}}/{{totalQuestions}}</text>
     </view>
     <view class="status-divider"></view>
-    <view class="status-item">
+    <view class="status-item" wx:if="{{!isPractice}}">
       <text class="status-icon">⭐</text>
       <text class="status-label">本轮</text>
       <text class="status-value">{{roundStars}}</text>
+    </view>
+    <view class="status-item" wx:if="{{isPractice}}">
+      <text class="status-icon">✅</text>
+      <text class="status-label">正确</text>
+      <text class="status-value">{{correctCount}}</text>
     </view>
     <view class="status-divider"></view>
     <view class="status-item">
@@ -26,6 +31,9 @@
     <view class="question-header">
       <view class="level-badge" style="background: {{levelColor}};">
         <text>{{levelName}}</text>
+      </view>
+      <view class="practice-badge" wx:if="{{isPractice}}">
+        <text>专项</text>
       </view>
     </view>
     <view class="question-content">

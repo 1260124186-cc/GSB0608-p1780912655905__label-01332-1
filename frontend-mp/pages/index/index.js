@@ -67,5 +67,11 @@ Page({
     wx.navigateTo({
       url: `/pages/game/game?level=${level}`
     });
+  },
+
+  goToPractice() {
+    wx.navigateTo({
+      url: '/pages/practice/practice'
+    });
   }
 });

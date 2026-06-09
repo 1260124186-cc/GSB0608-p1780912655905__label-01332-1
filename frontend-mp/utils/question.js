@@ -280,6 +280,49 @@ function checkAnswer(question, userAnswer) {
   return question.answer === userAnswer;
 }
 
+var PRACTICE_TYPE_CONFIG = {
+  addition: { operator: '+', name: '加法专练' },
+  subtraction: { operator: '-', name: '减法专练' },
+  multiplication: { operator: '×', name: '乘法口诀' },
+  division: { operator: '÷', name: '除法整除' },
+  mixed: { operators: ['+', '-', '×', '÷'], name: '混合运算' }
+};
+
+var RANGE_CONFIG = {
+  '10': { maxNumber: 10, label: '10以内' },
+  '20': { maxNumber: 20, label: '20以内' },
+  '99': { maxNumber: 9, label: '九九乘法表' }
+};
+
+function generateQuestionsByType(type, config, count) {
+  var typeConfig = PRACTICE_TYPE_CONFIG[type];
+  if (!typeConfig) return [];
+
+  var maxNumber = config.maxNumber || 20;
+  var questions = [];
+
+  for (var i = 0; i < count; i++) {
+    var question;
+    if (type === 'mixed') {
+      var operators = typeConfig.operators;
+      if (Math.random() < 0.4) {
+        question = generateMixedQuestion(operators, maxNumber);
+      } else {
+        var operator = randomChoice(operators);
+        question = generateByOperator(operator, maxNumber);
+      }
+    } else {
+      question = generateByOperator(typeConfig.operator, maxNumber);
+    }
+
+    question.attempts = 0;
+    question.isCorrect = false;
+    questions.push(question);
+  }
+
+  return questions;
+}
+
 module.exports = {
   randomInt,
   randomChoice,
@@ -291,5 +334,8 @@ module.exports = {
   generateMixedQuestion,
   generateQuestion,
   generateQuestions,
-  checkAnswer
+  generateQuestionsByType,
+  checkAnswer,
+  PRACTICE_TYPE_CONFIG,
+  RANGE_CONFIG
 };

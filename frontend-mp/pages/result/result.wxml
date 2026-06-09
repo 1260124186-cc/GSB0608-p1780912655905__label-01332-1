@@ -7,24 +7,59 @@
     <view class="decoration-circle circle-3"></view>
   </view>
 
-  <!-- 结果卡片 -->
-  <view class="result-card card animate-fadeIn">
-    <!-- 结果图标 -->
+  <!-- 专项练习结果 -->
+  <view class="result-card card animate-fadeIn" wx:if="{{isPractice}}">
     <view class="result-icon-wrapper {{success ? 'success' : 'fail'}}">
       <text class="result-icon">{{success ? '🎉' : '💪'}}</text>
     </view>
 
-    <!-- 结果标题 -->
     <view class="result-title">
       <text class="title-text">{{success ? '太棒了！' : '继续加油！'}}</text>
     </view>
 
-    <!-- 结果描述 -->
+    <view class="result-desc">
+      <text>{{practiceTypeName}} · 共{{totalQuestions}}题</text>
+    </view>
+
+    <view class="accuracy-section">
+      <view class="accuracy-label">
+        <text>本轮正确率</text>
+      </view>
+      <view class="accuracy-display">
+        <text class="accuracy-value {{accuracy >= 80 ? 'high' : accuracy >= 60 ? 'medium' : 'low'}}">{{accuracy}}%</text>
+      </view>
+      <view class="accuracy-detail">
+        <text class="detail-correct">答对 {{correctCount}} 题</text>
+        <text class="detail-divider">/</text>
+        <text class="detail-total">共 {{totalQuestions}} 题</text>
+      </view>
+    </view>
+
+    <view class="history-section" wx:if="{{historyAccuracy > 0}}">
+      <view class="history-item">
+        <text class="history-icon">📊</text>
+        <view class="history-info">
+          <text class="history-label">累计正确率</text>
+          <text class="history-value">{{historyAccuracy}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 等级模式结果 -->
+  <view class="result-card card animate-fadeIn" wx:if="{{!isPractice}}">
+    <view class="result-icon-wrapper {{success ? 'success' : 'fail'}}">
+      <text class="result-icon">{{success ? '🎉' : '💪'}}</text>
+    </view>
+
+    <view class="result-title">
+      <text class="title-text">{{success ? '太棒了！' : '继续加油！'}}</text>
+    </view>
+
     <view class="result-desc">
       <text>{{success ? '你成功完成了本轮挑战' : '别灰心，再试一次吧'}}</text>
     </view>
 
-    <!-- 五角星展示 -->
     <view class="stars-section">
       <view class="stars-label">
         <text>本轮获得</text>
@@ -40,7 +75,6 @@
       </view>
     </view>
 
-    <!-- 总五角星 -->
     <view class="total-section">
       <view class="total-item">
         <text class="total-icon">🏆</text>

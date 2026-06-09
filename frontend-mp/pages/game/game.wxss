@@ -76,6 +76,16 @@
   font-weight: 500;
 }
 
+.practice-badge {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  color: #6B5CE7;
+  font-size: 22rpx;
+  font-weight: 500;
+  background: rgba(107, 92, 231, 0.1);
+  margin-left: 12rpx;
+}
+
 .question-content {
   display: flex;
   align-items: center;
