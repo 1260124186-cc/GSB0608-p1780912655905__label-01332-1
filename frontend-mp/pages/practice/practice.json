@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "专项练习",
+  "navigationBarBackgroundColor": "#6B5CE7",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "star-animation": "/components/star-animation/star-animation",
+    "number-pad": "/components/number-pad/number-pad"
+  }
+}

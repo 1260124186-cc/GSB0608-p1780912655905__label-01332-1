@@ -118,9 +118,33 @@
     </view>
   </view>
 
+  <!-- 专项练习入口 -->
+  <view class="section-title">
+    <text class="section-icon">📚</text>
+    <text class="section-text">专项练习</text>
+  </view>
+
+  <view class="practice-entry card" bindtap="goToPractice">
+    <view class="practice-icon-wrapper">
+      <text class="practice-icon">🎯</text>
+    </view>
+    <view class="practice-info">
+      <text class="practice-name">专项强化训练</text>
+      <text class="practice-desc">加法/减法/乘法/除法/混合运算</text>
+      <view class="practice-tags">
+        <text class="tag">10以内</text>
+        <text class="tag">20以内</text>
+        <text class="tag">九九乘法表</text>
+      </view>
+    </view>
+    <view class="practice-arrow">
+      <text>▶</text>
+    </view>
+  </view>
+
   <!-- 底部提示 -->
   <view class="footer-tips">
     <text class="tips-icon">💡</text>
-    <text class="tips-text">答对题目可以获得五角星哦！</text>
+    <text class="tips-text">答对题目可以获得五角星哦！专项练习不计入等级解锁</text>
   </view>
 </view>
