@@ -1,7 +1,7 @@
 // pages/game/game.js - 游戏页面逻辑
-const storage = require('../../utils/storage');
-const audio = require('../../utils/audio');
-const questionUtil = require('../../utils/question');
+var storage = require('../../utils/storage');
+var audio = require('../../utils/audio');
+var questionUtil = require('../../utils/question');
 
 Page({
   data: {
@@ -11,6 +11,7 @@ Page({
     currentIndex: 0,
     totalQuestions: 10,
     roundStars: 0,
+    correctCount: 0,
     remainingAttempts: 3,
     questionDisplay: '',
     currentQuestion: null,
@@ -19,48 +20,89 @@ Page({
     isCorrect: false,
     showStarAnimation: false,
     showExitModal: false,
-    isSubmitting: false
+    isSubmitting: false,
+    isPractice: false,
+    practiceType: '',
+    practiceMaxNumber: 20,
+    practiceCount: 10
   },
 
   questions: [],
 
-  onLoad(options) {
-    const level = options.level || 'easy';
-    this.initGame(level);
+  onLoad: function (options) {
+    var mode = options.mode || 'level';
+    if (mode === 'practice') {
+      this.initPractice(options);
+    } else {
+      this.initGame(options.level || 'easy');
+    }
   },
 
-  initGame(level) {
-    const app = getApp();
-    const levelConfig = app.globalData.levels[level];
-    const totalQuestions = app.globalData.questionsPerRound;
-    const maxAttempts = app.globalData.maxAttempts;
+  initPractice: function (options) {
+    var type = options.type || 'addition';
+    var maxNumber = parseInt(options.maxNumber, 10) || 20;
+    var count = parseInt(options.count, 10) || 10;
 
-    this.questions = questionUtil.generateQuestions(levelConfig, totalQuestions);
+    var typeConfig = questionUtil.PRACTICE_TYPE_CONFIG[type];
+    var typeName = typeConfig ? typeConfig.name : '专项练习';
+
+    var config = { maxNumber: maxNumber };
+    this.questions = questionUtil.generateQuestionsByType(type, config, count);
 
     this.setData({
-      level,
-      levelName: levelConfig.name,
-      levelColor: levelConfig.color,
-      totalQuestions,
+      level: 'practice',
+      levelName: typeName,
+      levelColor: '#6B5CE7',
+      totalQuestions: count,
       currentIndex: 0,
       roundStars: 0,
-      remainingAttempts: maxAttempts,
+      correctCount: 0,
+      remainingAttempts: 3,
       userAnswer: '',
       showHint: false,
-      isCorrect: false
+      isCorrect: false,
+      isPractice: true,
+      practiceType: type,
+      practiceMaxNumber: maxNumber,
+      practiceCount: count
     });
 
     this.showQuestion(0);
   },
 
-  showQuestion(index) {
+  initGame: function (level) {
+    var app = getApp();
+    var levelConfig = app.globalData.levels[level];
+    var totalQuestions = app.globalData.questionsPerRound;
+    var maxAttempts = app.globalData.maxAttempts;
+
+    this.questions = questionUtil.generateQuestions(levelConfig, totalQuestions);
+
+    this.setData({
+      level: level,
+      levelName: levelConfig.name,
+      levelColor: levelConfig.color,
+      totalQuestions: totalQuestions,
+      currentIndex: 0,
+      roundStars: 0,
+      correctCount: 0,
+      remainingAttempts: maxAttempts,
+      userAnswer: '',
+      showHint: false,
+      isCorrect: false,
+      isPractice: false
+    });
+
+    this.showQuestion(0);
+  },
+
+  showQuestion: function (index) {
     if (index >= this.questions.length) {
       this.finishGame(true);
       return;
     }
 
-    const question = this.questions[index];
-    const app = getApp();
+    var question = this.questions[index];
 
     this.setData({
       currentIndex: index,
@@ -68,16 +110,16 @@ Page({
       questionDisplay: question.display.replace(' = ?', ''),
       userAnswer: '',
       showHint: false,
-      remainingAttempts: app.globalData.maxAttempts
+      remainingAttempts: this.data.isPractice ? 3 : getApp().globalData.maxAttempts
     });
   },
 
-  onNumberInput(e) {
-    const num = e.detail.value;
-    let currentAnswer = this.data.userAnswer;
-    
+  onNumberInput: function (e) {
+    var num = e.detail.value;
+    var currentAnswer = this.data.userAnswer;
+
     if (currentAnswer.length >= 4) return;
-    
+
     if (num === '-') {
       if (currentAnswer === '') {
         currentAnswer = '-';
@@ -89,30 +131,29 @@ Page({
     this.setData({ userAnswer: currentAnswer });
   },
 
-  onDelete() {
-    const currentAnswer = this.data.userAnswer;
+  onDelete: function () {
+    var currentAnswer = this.data.userAnswer;
     if (currentAnswer.length > 0) {
       this.setData({ userAnswer: currentAnswer.slice(0, -1) });
     }
   },
 
-  onClear() {
+  onClear: function () {
     this.setData({ userAnswer: '' });
   },
 
-  onSubmit() {
-    const { userAnswer, currentQuestion, remainingAttempts, isSubmitting } = this.data;
-    
-    if (isSubmitting) return;
-    if (userAnswer === '' || userAnswer === '-') {
+  onSubmit: function () {
+    var data = this.data;
+    if (data.isSubmitting) return;
+    if (data.userAnswer === '' || data.userAnswer === '-') {
       wx.showToast({ title: '请输入答案', icon: 'none' });
       return;
     }
 
     this.setData({ isSubmitting: true });
 
-    const answer = parseInt(userAnswer, 10);
-    const isCorrect = questionUtil.checkAnswer(currentQuestion, answer);
+    var answer = parseInt(data.userAnswer, 10);
+    var isCorrect = questionUtil.checkAnswer(data.currentQuestion, answer);
 
     if (isCorrect) {
       this.handleCorrectAnswer();
@@ -121,35 +162,52 @@ Page({
     }
   },
 
-  handleCorrectAnswer() {
+  handleCorrectAnswer: function () {
     audio.playSuccess();
-    
-    const newRoundStars = this.data.roundStars + 1;
-    storage.addStars(1);
 
-    this.setData({
+    var newCorrect = this.data.correctCount + 1;
+    var updateData = {
       showHint: true,
       isCorrect: true,
-      roundStars: newRoundStars,
-      showStarAnimation: true
-    });
+      correctCount: newCorrect
+    };
+
+    if (!this.data.isPractice) {
+      var newRoundStars = this.data.roundStars + 1;
+      storage.addStars(1);
+      updateData.roundStars = newRoundStars;
+      updateData.showStarAnimation = true;
+    }
+
+    this.setData(updateData);
+
+    if (this.data.isPractice) {
+      var self = this;
+      setTimeout(function () {
+        self.setData({ isSubmitting: false });
+        setTimeout(function () {
+          self.showQuestion(self.data.currentIndex + 1);
+        }, 500);
+      }, 1000);
+    }
   },
 
-  onStarAnimationComplete() {
+  onStarAnimationComplete: function () {
     this.setData({
       showStarAnimation: false,
       isSubmitting: false
     });
 
-    setTimeout(() => {
-      this.showQuestion(this.data.currentIndex + 1);
+    var self = this;
+    setTimeout(function () {
+      self.showQuestion(self.data.currentIndex + 1);
     }, 500);
   },
 
-  handleWrongAnswer() {
+  handleWrongAnswer: function () {
     audio.playError();
-    
-    const newAttempts = this.data.remainingAttempts - 1;
+
+    var newAttempts = this.data.remainingAttempts - 1;
 
     this.setData({
       showHint: true,
@@ -158,12 +216,14 @@ Page({
     });
 
     if (newAttempts <= 0) {
-      setTimeout(() => {
-        this.finishGame(false);
+      var self = this;
+      setTimeout(function () {
+        self.finishGame(false);
       }, 1000);
     } else {
-      setTimeout(() => {
-        this.setData({
+      var self = this;
+      setTimeout(function () {
+        self.setData({
           userAnswer: '',
           showHint: false,
           isSubmitting: false
@@ -172,21 +232,32 @@ Page({
     }
   },
 
-  finishGame(success) {
-    wx.redirectTo({
-      url: `/pages/result/result?success=${success}&stars=${this.data.roundStars}&level=${this.data.level}`
-    });
+  finishGame: function (success) {
+    if (this.data.isPractice) {
+      storage.savePracticeStats(
+        this.data.practiceType,
+        this.data.correctCount,
+        this.data.totalQuestions
+      );
+      wx.redirectTo({
+        url: '/pages/result/result?mode=practice&success=' + success + '&correct=' + this.data.correctCount + '&total=' + this.data.totalQuestions + '&type=' + this.data.practiceType + '&maxNumber=' + this.data.practiceMaxNumber + '&count=' + this.data.practiceCount
+      });
+    } else {
+      wx.redirectTo({
+        url: '/pages/result/result?success=' + success + '&stars=' + this.data.roundStars + '&level=' + this.data.level
+      });
+    }
   },
 
-  showExitModal() {
+  showExitModal: function () {
     this.setData({ showExitModal: true });
   },
 
-  hideExitModal() {
+  hideExitModal: function () {
     this.setData({ showExitModal: false });
   },
 
-  confirmExit() {
+  confirmExit: function () {
     wx.navigateBack();
   }
 });

@@ -1,0 +1,83 @@
+<!-- pages/practice/practice.wxml - 专项练习配置页面 -->
+<view class="practice-container">
+  <view class="header-bg">
+    <view class="header-content">
+      <text class="main-title">专项练习</text>
+      <text class="sub-title">针对性训练，提升运算能力</text>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="section-icon">🎯</text>
+    <text class="section-text">选择练习类型</text>
+  </view>
+
+  <view class="type-grid">
+    <view
+      class="type-card card {{selectedType === item.key ? 'selected' : ''}}"
+      wx:for="{{practiceTypes}}"
+      wx:key="key"
+      bindtap="selectType"
+      data-type="{{item.key}}"
+      style="border-left: 6rpx solid {{item.color}};"
+    >
+      <view class="type-icon-wrapper" style="background: {{item.color}}15;">
+        <text class="type-icon">{{item.icon}}</text>
+      </view>
+      <view class="type-info">
+        <text class="type-name">{{item.name}}</text>
+        <text class="type-desc">{{item.desc}}</text>
+      </view>
+      <view class="type-check" wx:if="{{selectedType === item.key}}">✓</view>
+      <view class="type-accuracy" wx:if="{{accuracyMap[item.key] > 0}}">
+        <text class="accuracy-text">正确率 {{accuracyMap[item.key]}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="section-icon">📐</text>
+    <text class="section-text">数字范围</text>
+  </view>
+
+  <view class="option-row">
+    <view
+      class="option-chip {{selectedRange === item.key ? 'active' : ''}}"
+      wx:for="{{rangeOptions}}"
+      wx:key="key"
+      bindtap="selectRange"
+      data-range="{{item.key}}"
+    >
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="section-icon">📝</text>
+    <text class="section-text">每轮题量</text>
+  </view>
+
+  <view class="option-row">
+    <view
+      class="option-chip {{selectedCount === item ? 'active' : ''}}"
+      wx:for="{{countOptions}}"
+      wx:key="*this"
+      bindtap="selectCount"
+      data-count="{{item}}"
+    >
+      <text>{{item}} 题</text>
+    </view>
+  </view>
+
+  <view class="start-section">
+    <button class="btn btn-primary btn-start" bindtap="startPractice">
+      <text class="btn-icon">🚀</text>
+      <text>开始练习</text>
+    </button>
+  </view>
+
+  <view class="practice-tips">
+    <text class="tips-icon">💡</text>
+    <text class="tips-text">专项练习不计入等级解锁，但会统计正确率</text>
+  </view>
+</view>

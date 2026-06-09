@@ -1,8 +1,9 @@
 // utils/storage.js - 本地存储工具
 
-const STORAGE_KEYS = {
+var STORAGE_KEYS = {
   TOTAL_STARS: 'totalStars',
-  GAME_PROGRESS: 'gameProgress'
+  GAME_PROGRESS: 'gameProgress',
+  PRACTICE_STATS: 'practiceStats'
 };
 
 /**
@@ -43,7 +44,7 @@ function isLevelUnlocked(level) {
   const app = getApp();
   const levelConfig = app.globalData.levels[level];
   if (!levelConfig) return false;
-  
+
   const totalStars = getTotalStars();
   return totalStars >= levelConfig.requiredStars;
 }
@@ -71,6 +72,29 @@ function getGameProgress() {
   return wx.getStorageSync(STORAGE_KEYS.GAME_PROGRESS) || null;
 }
 
+function getPracticeStats() {
+  return wx.getStorageSync(STORAGE_KEYS.PRACTICE_STATS) || {};
+}
+
+function savePracticeStats(type, correct, total) {
+  var stats = getPracticeStats();
+  if (!stats[type]) {
+    stats[type] = { totalQuestions: 0, correctQuestions: 0, rounds: 0 };
+  }
+  stats[type].totalQuestions += total;
+  stats[type].correctQuestions += correct;
+  stats[type].rounds += 1;
+  wx.setStorageSync(STORAGE_KEYS.PRACTICE_STATS, stats);
+  return stats;
+}
+
+function getPracticeAccuracy(type) {
+  var stats = getPracticeStats();
+  var typeStats = stats[type];
+  if (!typeStats || typeStats.totalQuestions === 0) return 0;
+  return Math.round(typeStats.correctQuestions / typeStats.totalQuestions * 100);
+}
+
 module.exports = {
   STORAGE_KEYS,
   getTotalStars,
@@ -79,5 +103,8 @@ module.exports = {
   isLevelUnlocked,
   clearGameProgress,
   saveGameProgress,
-  getGameProgress
+  getGameProgress,
+  getPracticeStats,
+  savePracticeStats,
+  getPracticeAccuracy
 };
